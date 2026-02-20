@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* custom-tree.css */
+
+.node__root > circle {
+  fill: red;
+}
+
+.node__branch > circle {
+  fill: yellow;
+}
+
+.node__leaf > circle {
+  fill: green;
+  /* Let's also make the radius of leaf nodes larger */
+  r: 40;
+}
+
+.progress {
+  animation: progress 1s infinite linear;
+}
+
+.left-right {
+    transform-origin: 0% 50%;
+}
+    @keyframes progress {
+    0% {
+        transform:  translateX(0) scaleX(0);
+    }
+    40% {
+        transform:  translateX(0) scaleX(0.4);
+    }
+    100% {
+        transform:  translateX(100%) scaleX(0.5);
+    }
+}
+
+.treenode {
+  position: relative;
+}
+
+.liner{
+  position: absolute;
+  background-color: #171717;
+  width: 1px;
+  height: calc(100% - 40px);
+  left: -35px;
+}
+.treenode::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  left: -35px;
+  width: 35px;
+  height: 10px;
+  border: solid gray;
+  border-width: 0 0 2px 0px;
+}
